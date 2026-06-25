@@ -9,6 +9,7 @@ import 'features/favorites/presentation/bloc/favorites_event.dart';
 
 import 'package:animated_theme_switcher/animated_theme_switcher.dart';
 import 'core/theme/theme_cubit.dart';
+import 'features/auth/presentation/screens/splash_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -41,7 +42,7 @@ class MyApp extends StatelessWidget {
                 title: 'Shoppe E-Commerce',
                 debugShowCheckedModeBanner: false,
                 theme: myTheme,
-                home: const AuthWrapper(),
+                home: const SplashScreen(),
               );
             },
           );

@@ -80,7 +80,11 @@ class _HomeScreenState extends State<HomeScreen> {
                     ] else ...[
                       _buildCategories(snapshot.data!),
                       const SizedBox(height: 24),
-                      const HomeSectionTitle(title: 'All Items'),
+                      HomeSectionTitle(
+                        title: selectedCategory == 'All' 
+                            ? 'All Items' 
+                            : _formatCategoryName(selectedCategory),
+                      ),
                       const SizedBox(height: 16),
                       _buildProductGrid(snapshot.data!),
                     ],
