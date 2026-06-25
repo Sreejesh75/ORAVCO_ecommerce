@@ -22,6 +22,8 @@ class _MainScreenState extends State<MainScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Scaffold(
       extendBody: true, // Allows body to scroll behind the floating nav bar
       body: _screens[_selectedIndex],
@@ -30,11 +32,12 @@ class _MainScreenState extends State<MainScreen> {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(32),
           boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.08),
-              blurRadius: 20,
-              offset: const Offset(0, 10),
-            ),
+            if (!isDark)
+              BoxShadow(
+                color: Colors.black.withOpacity(0.08),
+                blurRadius: 20,
+                offset: const Offset(0, 10),
+              ),
           ],
         ),
         child: ClipPath(
@@ -59,7 +62,7 @@ class _MainScreenState extends State<MainScreen> {
                 color: _selectedIndex == 2 ? Colors.white : Colors.grey.shade600,
               ),
             ],
-            color: const Color(0xFFE0E5EC), // Subtle contrast
+            color: isDark ? const Color(0xFF1E1E1E) : const Color(0xFFE0E5EC),
             buttonBackgroundColor: Colors.blue.shade600,
             backgroundColor: Colors.transparent, // Important for floating look
             animationCurve: Curves.easeInOutCubic,

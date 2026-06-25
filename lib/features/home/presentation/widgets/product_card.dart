@@ -14,6 +14,10 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final cardColor = isDark ? const Color(0xFF1E1E1E) : Colors.white;
+    final textColor = isDark ? Colors.white : Colors.black87;
+
     return GestureDetector(
       onTap: () {
         Navigator.push(
@@ -25,14 +29,15 @@ class ProductCard extends StatelessWidget {
       },
       child: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: cardColor,
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.03),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
+            if (!isDark)
+              BoxShadow(
+                color: Colors.black.withOpacity(0.03),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
+              ),
           ],
         ),
         child: Column(
@@ -43,9 +48,9 @@ class ProductCard extends StatelessWidget {
                 children: [
                   Container(
                     padding: const EdgeInsets.all(16),
-                    decoration: const BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+                    decoration: BoxDecoration(
+                      color: isDark ? Colors.white : Colors.white,
+                      borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
                     ),
                     child: Center(
                       child: Hero(
@@ -106,7 +111,7 @@ class ProductCard extends StatelessWidget {
                   style: GoogleFonts.nunitoSans(
                     fontWeight: FontWeight.w700,
                     fontSize: 14,
-                    color: Colors.black87,
+                    color: textColor,
                   ),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
@@ -126,7 +131,7 @@ class ProductCard extends StatelessWidget {
                       style: GoogleFonts.nunitoSans(
                         fontWeight: FontWeight.w800,
                         fontSize: 16,
-                        color: Colors.black87,
+                        color: textColor,
                       ),
                     ),
               ],

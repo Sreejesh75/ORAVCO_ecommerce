@@ -15,8 +15,9 @@ class ProfileScreen extends StatelessWidget {
     final String email = box.get('email', defaultValue: 'user@example.com');
     final String name = box.get('name', defaultValue: 'Shoppe User');
 
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24.0),
@@ -35,14 +36,15 @@ class ProfileScreen extends StatelessWidget {
                 width: 120,
                 height: 120,
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: isDark ? const Color(0xFF1E1E1E) : Colors.white,
                   shape: BoxShape.circle,
                   boxShadow: [
-                    BoxShadow(
-                      color: Colors.blue.withOpacity(0.15),
-                      blurRadius: 20,
-                      offset: const Offset(0, 10),
-                    ),
+                    if (!isDark)
+                      BoxShadow(
+                        color: Colors.blue.withOpacity(0.15),
+                        blurRadius: 20,
+                        offset: const Offset(0, 10),
+                      ),
                   ],
                 ),
                 child: Center(
@@ -64,7 +66,7 @@ class ProfileScreen extends StatelessWidget {
                 style: GoogleFonts.nunitoSans(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
-                  color: const Color(0xFF1E1E1E),
+                  color: isDark ? Colors.white : const Color(0xFF1E1E1E),
                 ),
               ),
               const SizedBox(height: 8),
@@ -73,7 +75,7 @@ class ProfileScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 decoration: BoxDecoration(
-                  color: Colors.blue.shade50,
+                  color: isDark ? Colors.blue.withOpacity(0.1) : Colors.blue.shade50,
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Row(
@@ -105,8 +107,8 @@ class ProfileScreen extends StatelessWidget {
                     context.read<AuthBloc>().add(LogoutRequested());
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.red.shade50,
-                    foregroundColor: Colors.red.shade600,
+                    backgroundColor: isDark ? Colors.red.withOpacity(0.1) : Colors.red.shade50,
+                    foregroundColor: isDark ? Colors.red.shade400 : Colors.red.shade600,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),

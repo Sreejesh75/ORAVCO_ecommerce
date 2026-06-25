@@ -7,11 +7,14 @@ import 'features/favorites/data/repositories/favorites_repository.dart';
 import 'features/favorites/presentation/bloc/favorites_bloc.dart';
 import 'features/favorites/presentation/bloc/favorites_event.dart';
 
+import 'package:animated_theme_switcher/animated_theme_switcher.dart';
+import 'core/theme/theme_cubit.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
   await Hive.openBox('authBox');
-  await Hive.openBox('favoritesBox'); // Open box for local persistence
+  await Hive.openBox('favoritesBox'); 
 
   runApp(const MyApp());
 }
@@ -27,14 +30,22 @@ class MyApp extends StatelessWidget {
         BlocProvider(
           create: (_) => FavoritesBloc(FavoritesRepository())..add(LoadFavorites()),
         ),
+        BlocProvider(create: (_) => ThemeCubit()),
       ],
-      child: MaterialApp(
-        title: 'Shoppe E-Commerce',
-        debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          primaryColor: const Color(0xFF0D6EFD),
-        ),
-        home: const AuthWrapper(),
+      child: BlocBuilder<ThemeCubit, ThemeMode>(
+        builder: (context, themeMode) {
+          return ThemeProvider(
+            initTheme: themeMode == ThemeMode.dark ? darkTheme : lightTheme,
+            builder: (context, myTheme) {
+              return MaterialApp(
+                title: 'Shoppe E-Commerce',
+                debugShowCheckedModeBanner: false,
+                theme: myTheme,
+                home: const AuthWrapper(),
+              );
+            },
+          );
+        },
       ),
     );
   }

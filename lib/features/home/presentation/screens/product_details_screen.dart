@@ -16,52 +16,59 @@ class ProductDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final bgColor = isDark ? Theme.of(context).scaffoldBackgroundColor : Colors.white;
+    final textColor = isDark ? Colors.white : Colors.black87;
+    final subtitleColor = isDark ? Colors.grey.shade400 : Colors.black54;
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: bgColor,
       body: Stack(
         children: [
           CustomScrollView(
             slivers: [
               SliverAppBar(
                 expandedHeight: size.height * 0.45,
-                backgroundColor: Colors.white,
+                backgroundColor: bgColor,
                 elevation: 0,
                 pinned: true,
                 leading: Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: Container(
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: isDark ? const Color(0xFF2C2C2C) : Colors.white,
                       shape: BoxShape.circle,
                       boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.1),
-                          blurRadius: 8,
-                        ),
+                        if (!isDark)
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.08),
+                            blurRadius: 8,
+                            offset: const Offset(0, 2),
+                          ),
                       ],
-                    ),
-                    child: IconButton(
-                      icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.black, size: 20),
+                    ),child: IconButton(
+                      icon: Icon(Icons.arrow_back_ios_new_rounded, size: 20, color: textColor),
                       onPressed: () => Navigator.pop(context),
                     ),
                   ),
                 ),
                 actions: [
                   Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.1),
-                            blurRadius: 8,
-                          ),
-                        ],
-                      ),
-                      child: BlocBuilder<FavoritesBloc, FavoritesState>(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: isDark ? const Color(0xFF2C2C2C) : Colors.white,
+                            shape: BoxShape.circle,
+                            boxShadow: [
+                              if (!isDark)
+                                BoxShadow(
+                                  color: Colors.black.withOpacity(0.08),
+                                  blurRadius: 8,
+                                  offset: const Offset(0, 2),
+                                ),
+                            ],
+                          ),child: BlocBuilder<FavoritesBloc, FavoritesState>(
                         builder: (context, state) {
                           bool isFavorite = false;
                           if (state is FavoritesLoaded) {
@@ -70,7 +77,7 @@ class ProductDetailsScreen extends StatelessWidget {
                           return IconButton(
                             icon: Icon(
                               isFavorite ? Icons.favorite : Icons.favorite_border,
-                              color: isFavorite ? Colors.red : Colors.black,
+                              color: isFavorite ? Colors.red : textColor,
                               size: 22,
                             ),
                             onPressed: () {
@@ -86,7 +93,7 @@ class ProductDetailsScreen extends StatelessWidget {
                   background: Hero(
                     tag: 'product_image_${product.id}',
                     child: Container(
-                      color: Colors.white,
+                      color: Colors.transparent, // Keep transparent so background matches scaffold
                       padding: const EdgeInsets.only(top: 80, bottom: 40, left: 40, right: 40),
                       child: Image.network(
                         product.image,
@@ -99,7 +106,7 @@ class ProductDetailsScreen extends StatelessWidget {
               SliverToBoxAdapter(
                 child: Container(
                   decoration: BoxDecoration(
-                    color: Colors.grey.shade50,
+                    color: isDark ? const Color(0xFF1E1E1E) : Colors.white,
                     borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
                   ),
                   child: Padding(
@@ -117,7 +124,7 @@ class ProductDetailsScreen extends StatelessWidget {
                                 style: GoogleFonts.nunitoSans(
                                   fontSize: 24,
                                   fontWeight: FontWeight.w800,
-                                  color: const Color(0xFF1E1E1E),
+                                  color: textColor,
                                   height: 1.2,
                                 ),
                               ),
@@ -155,14 +162,14 @@ class ProductDetailsScreen extends StatelessWidget {
                             const SizedBox(width: 16),
                             Icon(Icons.star_rounded, color: Colors.amber.shade400, size: 20),
                             const SizedBox(width: 4),
-                            Text(
-                              product.ratingRate.toString(),
-                              style: GoogleFonts.nunitoSans(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w800,
-                                color: Colors.black87,
+                              Text(
+                                product.ratingRate.toString(),
+                                style: GoogleFonts.nunitoSans(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w800,
+                                  color: textColor,
+                                ),
                               ),
-                            ),
                             const SizedBox(width: 4),
                             Text(
                               '(${product.ratingCount} reviews)',
@@ -180,7 +187,7 @@ class ProductDetailsScreen extends StatelessWidget {
                           style: GoogleFonts.nunitoSans(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
-                            color: const Color(0xFF1E1E1E),
+                            color: textColor,
                           ),
                         ),
                         const SizedBox(height: 12),
@@ -188,7 +195,7 @@ class ProductDetailsScreen extends StatelessWidget {
                           product.description,
                           style: GoogleFonts.nunitoSans(
                             fontSize: 15,
-                            color: Colors.grey.shade700,
+                            color: subtitleColor,
                             height: 1.6,
                           ),
                         ),
@@ -208,13 +215,14 @@ class ProductDetailsScreen extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.only(top: 16, bottom: 20, left: 24, right: 24), // Reduced bottom padding
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: bgColor,
                 boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
-                    blurRadius: 20,
-                    offset: const Offset(0, -10),
-                  ),
+                  if (!isDark)
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.05),
+                      blurRadius: 20,
+                      offset: const Offset(0, -10),
+                    ),
                 ],
                 borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
               ),
@@ -228,7 +236,7 @@ class ProductDetailsScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(16), // Slightly tighter radius
                     ),
                     child: IconButton(
-                      icon: const Icon(Icons.shopping_bag_outlined, color: Colors.black87, size: 22),
+                      icon: Icon(Icons.shopping_bag_outlined, color: textColor, size: 22),
                       onPressed: () {},
                     ),
                   ),
