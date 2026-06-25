@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:oravco_skilltest/features/auth/presentation/screens/auth_wrapper.dart';
 import '../bloc/auth_bloc.dart';
 import '../../../main/presentation/screens/main_screen.dart';
 
@@ -28,7 +29,7 @@ class _LoginScreenState extends State<LoginScreen> {
           if (state is AuthAuthenticated) {
             Navigator.pushAndRemoveUntil(
               context,
-              MaterialPageRoute(builder: (_) => const MainScreen()),
+              MaterialPageRoute(builder: (_) => const AuthWrapper()),
               (route) => false,
             );
           } else if (state is AuthError) {
@@ -119,6 +120,10 @@ class _LoginScreenState extends State<LoginScreen> {
                                 borderRadius: BorderRadius.circular(16),
                                 borderSide: BorderSide.none,
                               ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(16),
+                                borderSide: const BorderSide(color: Color(0xFF0D6EFD), width: 2),
+                              ),
                               contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
                             ),
                             validator: (value) {
@@ -140,6 +145,10 @@ class _LoginScreenState extends State<LoginScreen> {
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(16),
                                 borderSide: BorderSide.none,
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(16),
+                                borderSide: const BorderSide(color: Color(0xFF0D6EFD), width: 2),
                               ),
                               contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
                             ),

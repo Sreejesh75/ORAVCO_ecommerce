@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:lottie/lottie.dart';
 import 'login_screen.dart';
 import 'register_screen.dart';
 
@@ -26,16 +27,17 @@ class WelcomeScreen extends StatelessWidget {
                       color: Colors.black.withOpacity(0.05),
                       blurRadius: 20,
                       spreadRadius: 5,
-                    )
+                    ),
                   ],
                 ),
                 child: CircleAvatar(
                   radius: 70,
                   backgroundColor: Colors.white,
-                  child: SvgPicture.asset(
-                    'assets/svg/start_logo.svg',
-                    width: 80,
-                    height: 80,
+                  child: Lottie.asset(
+                    'assets/lottie/shopping cart.json',
+                    width: 130,
+                    height: 130,
+                    fit: BoxFit.contain,
                   ),
                 ),
               ),
@@ -65,7 +67,10 @@ class WelcomeScreen extends StatelessWidget {
                 height: 56,
                 child: ElevatedButton(
                   onPressed: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (_) => const RegisterScreen()));
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const RegisterScreen()),
+                    );
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF0D6EFD),
@@ -92,15 +97,15 @@ class WelcomeScreen extends StatelessWidget {
                 children: [
                   const Text(
                     'I already have an account',
-                    style: TextStyle(
-                      fontSize: 15,
-                      color: Color(0xFF6B7280),
-                    ),
+                    style: TextStyle(fontSize: 15, color: Color(0xFF6B7280)),
                   ),
                   const SizedBox(width: 8),
                   GestureDetector(
                     onTap: () {
-                      Navigator.push(context, MaterialPageRoute(builder: (_) => const LoginScreen()));
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const LoginScreen()),
+                      );
                     },
                     child: Container(
                       padding: const EdgeInsets.all(8),

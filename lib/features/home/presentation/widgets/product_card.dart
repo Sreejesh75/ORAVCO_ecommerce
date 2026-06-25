@@ -121,14 +121,14 @@ class ProductCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 8),
-                Text(
-                  '\$${product.price.toStringAsFixed(2)}',
-                  style: GoogleFonts.nunitoSans(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 16,
-                    color: Colors.black87,
-                  ),
-                ),
+                    Text(
+                      '\$${product.price.toStringAsFixed(2)}',
+                      style: GoogleFonts.nunitoSans(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 16,
+                        color: Colors.black87,
+                      ),
+                    ),
               ],
             ),
           ),

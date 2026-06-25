@@ -27,10 +27,27 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       if (event.email.isNotEmpty && event.email.contains('@') && event.password.length >= 6) {
         var box = Hive.box('authBox');
         await box.put('isLoggedIn', true);
+        await box.put('email', event.email); // Store the email
+        
+        // Derive a name from the email (e.g., john.doe@email.com -> John Doe)
+        String name = event.email.split('@')[0];
+        name = name.replaceAll(RegExp(r'[._]'), ' ');
+        // Capitalize first letters
+        name = name.split(' ').map((str) => str.isNotEmpty ? '${str[0].toUpperCase()}${str.substring(1)}' : '').join(' ');
+        await box.put('name', name);
+        
         emit(AuthAuthenticated());
       } else {
         emit(const AuthError('Invalid email or password (min 6 chars).'));
       }
+    });
+    
+    on<LogoutRequested>((event, emit) async {
+      var box = Hive.box('authBox');
+      await box.delete('isLoggedIn');
+      await box.delete('email');
+      await box.delete('name');
+      emit(AuthUnauthenticated());
     });
   }
 }
