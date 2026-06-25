@@ -7,6 +7,8 @@ class Product {
   final String description;
   final String category;
   final String image;
+  final double ratingRate;
+  final int ratingCount;
 
   Product({
     required this.id,
@@ -15,6 +17,8 @@ class Product {
     required this.description,
     required this.category,
     required this.image,
+    required this.ratingRate,
+    required this.ratingCount,
   });
 
   factory Product.fromJson(Map<String, dynamic> json) {
@@ -25,6 +29,8 @@ class Product {
       description: json['description'],
       category: json['category'],
       image: json['image'],
+      ratingRate: json['rating']?['rate']?.toDouble() ?? 0.0,
+      ratingCount: json['rating']?['count']?.toInt() ?? 0,
     );
   }
 

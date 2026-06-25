@@ -58,12 +58,12 @@ class _MainScreenState extends State<MainScreen> {
           borderRadius: BorderRadius.circular(40),
           child: BottomAppBar(
             shape: const CustomNotchedShape(CircularNotchedRectangle(), 24.0),
-            notchMargin: 10, // Creates the gap around the FAB
+            notchMargin: 8, // Creates the gap around the FAB, reduced slightly
             color: Colors.white,
             elevation: 0,
             clipBehavior: Clip.antiAlias,
             child: SizedBox(
-              height: 75,
+              height: 65, // Reduced from 75 for a sleeker bar
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -103,7 +103,7 @@ class _MainScreenState extends State<MainScreen> {
       child: Center(
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 300),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4), // Reduced from 6 to 4
           decoration: BoxDecoration(
             color: isSelected ? Colors.blue.shade50 : Colors.transparent,
             borderRadius: BorderRadius.circular(20),
@@ -123,7 +123,7 @@ class _MainScreenState extends State<MainScreen> {
                   label,
                   style: GoogleFonts.nunitoSans(
                     color: Colors.blue.shade600,
-                    fontSize: 12,
+                    fontSize: 11, // Reduced from 12 to 11
                     fontWeight: FontWeight.bold,
                   ),
                 ),
