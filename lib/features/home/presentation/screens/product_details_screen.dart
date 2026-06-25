@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:lottie/lottie.dart';
 import 'package:oravco_skilltest/features/favorites/presentation/bloc/favorites_bloc.dart';
 import 'package:oravco_skilltest/features/favorites/presentation/bloc/favorites_event.dart';
 import 'package:oravco_skilltest/features/favorites/presentation/bloc/favorites_state.dart';
@@ -236,7 +237,58 @@ class ProductDetailsScreen extends StatelessWidget {
                     child: SizedBox(
                       height: 52, // Reduced from 60
                       child: ElevatedButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          // Show a large popup dialog instead of a small snackbar
+                          showDialog(
+                            context: context,
+                            barrierDismissible: false,
+                            builder: (BuildContext context) {
+                              return Dialog(
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(32.0),
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Lottie.asset(
+                                        'assets/lottie/success.json',
+                                        width: 150,
+                                        height: 150,
+                                        repeat: false,
+                                      ),
+                                      const SizedBox(height: 16),
+                                      Text(
+                                        'Awesome!',
+                                        style: GoogleFonts.nunitoSans(
+                                          fontSize: 24,
+                                          fontWeight: FontWeight.bold,
+                                          color: Colors.black87,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 8),
+                                      Text(
+                                        'Item added to your cart successfully.',
+                                        textAlign: TextAlign.center,
+                                        style: GoogleFonts.nunitoSans(
+                                          fontSize: 16,
+                                          color: Colors.grey.shade600,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              );
+                            },
+                          );
+                          
+                          // Wait for animation to finish, then close dialog and go back
+                          Future.delayed(const Duration(milliseconds: 1800), () {
+                            if (context.mounted) {
+                              Navigator.pop(context); // Close dialog
+                              Navigator.pop(context); // Go back to Home
+                            }
+                          });
+                        },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.blue.shade700,
                           elevation: 0,
