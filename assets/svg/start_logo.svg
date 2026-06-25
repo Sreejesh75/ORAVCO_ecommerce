@@ -1,0 +1,8 @@
+<svg width="82" height="92" viewBox="0 0 82 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Handle -->
+  <path d="M34 36 C34 24 50 24 50 36" stroke="#4F46E5" stroke-width="3" fill="none"/>
+  <!-- Light Blue Bag (Back) -->
+  <path d="M22 36 L58 36 L53 82 L17 82 Z" fill="#60A5FA"/>
+  <!-- Main Blue Bag (Front) -->
+  <path d="M28 39 L64 39 L69 82 L33 82 Z" fill="#2563EB"/>
+</svg>
