@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:oravco_skilltest/features/home/presentation/screens/home_screen.dart';
+import 'package:oravco_skilltest/features/favorites/presentation/screens/favorites_screen.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({Key? key}) : super(key: key);
@@ -14,7 +15,7 @@ class _MainScreenState extends State<MainScreen> {
 
   final List<Widget> _screens = [
     const HomeScreen(),
-    const Center(child: Text('Favorites Screen')),
+    const FavoritesScreen(),
     const Center(child: Text('Profile Screen')),
   ];
 
@@ -23,112 +24,50 @@ class _MainScreenState extends State<MainScreen> {
     return Scaffold(
       extendBody: true, // Allows body to scroll behind the floating nav bar
       body: _screens[_selectedIndex],
-      
-      // Elevated Favorite button sitting in the curve
-      floatingActionButton: FloatingActionButton(
-        backgroundColor: _selectedIndex == 1 ? Colors.blue.shade700 : Colors.blue.shade600,
-        elevation: _selectedIndex == 1 ? 8 : 4,
-        shape: const CircleBorder(),
-        onPressed: () {
-          setState(() {
-            _selectedIndex = 1;
-          });
-        },
-        child: const Icon(
-          Icons.favorite_border,
-          color: Colors.white,
-          size: 28,
-        ),
-      ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      
       bottomNavigationBar: Container(
         margin: const EdgeInsets.only(left: 24, right: 24, bottom: 24),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(40),
+          borderRadius: BorderRadius.circular(32),
           boxShadow: [
             BoxShadow(
-              color: Colors.blue.withOpacity(0.15),
-              blurRadius: 30,
+              color: Colors.black.withOpacity(0.08),
+              blurRadius: 20,
               offset: const Offset(0, 10),
             ),
           ],
         ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(40),
-          child: BottomAppBar(
-            shape: const CustomNotchedShape(CircularNotchedRectangle(), 24.0),
-            notchMargin: 8, // Creates the gap around the FAB, reduced slightly
-            color: Colors.white,
-            elevation: 0,
-            clipBehavior: Clip.antiAlias,
-            child: SizedBox(
-              height: 65, // Reduced from 75 for a sleeker bar
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: _buildNavItem(
-                      icon: Icons.home_rounded,
-                      label: 'Home',
-                      index: 0,
-                    ),
-                  ),
-                  const SizedBox(width: 60), // Space for the center notch
-                  Expanded(
-                    child: _buildNavItem(
-                      icon: Icons.person_outline_rounded,
-                      label: 'Profile',
-                      index: 2,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildNavItem({required IconData icon, required String label, required int index}) {
-    final isSelected = _selectedIndex == index;
-    return GestureDetector(
-      onTap: () {
-        setState(() {
-          _selectedIndex = index;
-        });
-      },
-      behavior: HitTestBehavior.opaque,
-      child: Center(
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 300),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4), // Reduced from 6 to 4
-          decoration: BoxDecoration(
-            color: isSelected ? Colors.blue.shade50 : Colors.transparent,
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
+        child: ClipPath(
+          clipper: _CapsuleClipper(radius: 32.0),
+          child: CurvedNavigationBar(
+            index: _selectedIndex,
+            height: 65.0, // Restored balanced height
+            items: <Widget>[
               Icon(
-                icon,
-                color: isSelected ? Colors.blue.shade600 : Colors.grey.shade400,
-                size: 24,
+                Icons.home_rounded,
+                size: 30,
+                color: _selectedIndex == 0 ? Colors.white : Colors.grey.shade600,
               ),
-              if (isSelected) ...[
-                const SizedBox(height: 2),
-                Text(
-                  label,
-                  style: GoogleFonts.nunitoSans(
-                    color: Colors.blue.shade600,
-                    fontSize: 11, // Reduced from 12 to 11
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ]
+              Icon(
+                Icons.favorite_border,
+                size: 30,
+                color: _selectedIndex == 1 ? Colors.white : Colors.grey.shade600,
+              ),
+              Icon(
+                Icons.person_outline_rounded,
+                size: 30,
+                color: _selectedIndex == 2 ? Colors.white : Colors.grey.shade600,
+              ),
             ],
+            color: const Color(0xFFE0E5EC), // Subtle contrast
+            buttonBackgroundColor: Colors.blue.shade600,
+            backgroundColor: Colors.transparent, // Important for floating look
+            animationCurve: Curves.easeInOutCubic,
+            animationDuration: const Duration(milliseconds: 400),
+            onTap: (index) {
+              setState(() {
+                _selectedIndex = index;
+              });
+            },
           ),
         ),
       ),
@@ -136,21 +75,39 @@ class _MainScreenState extends State<MainScreen> {
   }
 }
 
-/// A custom NotchedShape that corrects the guest bounding box offset
-/// when the BottomAppBar is placed inside a Container with horizontal margins.
-class CustomNotchedShape extends NotchedShape {
-  final NotchedShape shape;
-  final double offsetX;
+/// A custom clipper that perfectly rounds the 4 corners of the capsule
+/// but intentionally leaves the top-center area unclipped so the 
+/// CurvedNavigationBar's projecting button doesn't get cut off.
+class _CapsuleClipper extends CustomClipper<Path> {
+  final double radius;
 
-  const CustomNotchedShape(this.shape, this.offsetX);
+  _CapsuleClipper({required this.radius});
 
   @override
-  Path getOuterPath(Rect host, Rect? guest) {
-    if (guest != null) {
-      // Shift the guest (FAB) rect left by the margin offset 
-      // so it correctly aligns within the BottomAppBar's local coordinate system.
-      guest = guest.shift(Offset(-offsetX, 0));
-    }
-    return shape.getOuterPath(host, guest);
+  Path getClip(Size size) {
+    final path = Path();
+    // Start at top-left, after the corner
+    path.moveTo(0, radius);
+    // Top-left rounded corner
+    path.arcToPoint(Offset(radius, 0), radius: Radius.circular(radius));
+    // Go UP to allow the active button to project freely
+    path.lineTo(radius, -100);
+    // Go RIGHT to the other side
+    path.lineTo(size.width - radius, -100);
+    // Go DOWN to the top-right corner start
+    path.lineTo(size.width - radius, 0);
+    // Top-right rounded corner
+    path.arcToPoint(Offset(size.width, radius), radius: Radius.circular(radius));
+    // Bottom-right rounded corner
+    path.lineTo(size.width, size.height - radius);
+    path.arcToPoint(Offset(size.width - radius, size.height), radius: Radius.circular(radius));
+    // Bottom-left rounded corner
+    path.lineTo(radius, size.height);
+    path.arcToPoint(Offset(0, size.height - radius), radius: Radius.circular(radius));
+    path.close();
+    return path;
   }
+
+  @override
+  bool shouldReclip(CustomClipper<Path> oldClipper) => false;
 }

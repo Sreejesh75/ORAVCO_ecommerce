@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:oravco_skilltest/features/favorites/presentation/bloc/favorites_bloc.dart';
+import 'package:oravco_skilltest/features/favorites/presentation/bloc/favorites_event.dart';
+import 'package:oravco_skilltest/features/favorites/presentation/bloc/favorites_state.dart';
 import '../../data/models/product_model.dart';
+
 
 class ProductDetailsScreen extends StatelessWidget {
   final Product product;
@@ -55,9 +60,23 @@ class ProductDetailsScreen extends StatelessWidget {
                           ),
                         ],
                       ),
-                      child: IconButton(
-                        icon: const Icon(Icons.favorite_border, color: Colors.black, size: 22),
-                        onPressed: () {},
+                      child: BlocBuilder<FavoritesBloc, FavoritesState>(
+                        builder: (context, state) {
+                          bool isFavorite = false;
+                          if (state is FavoritesLoaded) {
+                            isFavorite = state.favorites.any((p) => p.id == product.id);
+                          }
+                          return IconButton(
+                            icon: Icon(
+                              isFavorite ? Icons.favorite : Icons.favorite_border,
+                              color: isFavorite ? Colors.red : Colors.black,
+                              size: 22,
+                            ),
+                            onPressed: () {
+                              context.read<FavoritesBloc>().add(ToggleFavorite(product));
+                            },
+                          );
+                        },
                       ),
                     ),
                   ),
@@ -186,7 +205,7 @@ class ProductDetailsScreen extends StatelessWidget {
             left: 0,
             right: 0,
             child: Container(
-              padding: const EdgeInsets.only(top: 16, bottom: 32, left: 24, right: 24),
+              padding: const EdgeInsets.only(top: 16, bottom: 20, left: 24, right: 24), // Reduced bottom padding
               decoration: BoxDecoration(
                 color: Colors.white,
                 boxShadow: [
@@ -201,34 +220,34 @@ class ProductDetailsScreen extends StatelessWidget {
               child: Row(
                 children: [
                   Container(
-                    height: 60,
-                    width: 60,
+                    height: 52, // Reduced from 60
+                    width: 52,  // Reduced from 60
                     decoration: BoxDecoration(
                       border: Border.all(color: Colors.grey.shade300, width: 2),
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(16), // Slightly tighter radius
                     ),
                     child: IconButton(
-                      icon: const Icon(Icons.shopping_bag_outlined, color: Colors.black87),
+                      icon: const Icon(Icons.shopping_bag_outlined, color: Colors.black87, size: 22),
                       onPressed: () {},
                     ),
                   ),
                   const SizedBox(width: 16),
                   Expanded(
                     child: SizedBox(
-                      height: 60,
+                      height: 52, // Reduced from 60
                       child: ElevatedButton(
                         onPressed: () {},
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.blue.shade700,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(20),
+                            borderRadius: BorderRadius.circular(16), // Tighter radius to match
                           ),
                         ),
                         child: Text(
                           'Add to Cart',
                           style: GoogleFonts.nunitoSans(
-                            fontSize: 18,
+                            fontSize: 16, // Reduced from 18
                             fontWeight: FontWeight.bold,
                             color: Colors.white,
                           ),
